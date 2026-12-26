@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>من سيربح المليون - C++</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- شاشة البداية -->
+  <section id="start-screen" class="screen active">
+    <div class="logo">
+      <div class="logo-circle">C++</div>
+      <h1>من سيربح المليون</h1>
+      <p class="subtitle">أسئلة منهج C++ — لطلاب IT</p>
+    </div>
+    <div class="start-info">
+      <p>🎯 10 أسئلة عشوائية</p>
+      <p>💡 4 وسائل مساعدة</p>
+      <p>🏆 سلم جوائز ونقاط أمان</p>
+    </div>
+    <button id="btn-start" class="btn-primary">ابدأ اللعب</button>
+    <p class="best-score">أعلى نتيجة: <span id="best-score">0</span></p>
+  </section>
+
+  <!-- شاشة اللعب -->
+  <section id="game-screen" class="screen">
+    <header class="game-header">
+      <div class="hud">
+        <div class="hud-item">
+          <span class="hud-label">السؤال</span>
+          <span id="q-counter">1 / 10</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">النقاط</span>
+          <span id="score">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">الوقت</span>
+          <span id="timer">30</span>
+        </div>
+      </div>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+    </header>
+
+    <main class="game-main">
+      <div class="question-box">
+        <p id="question-text">...</p>
+      </div>
+
+      <div class="answers-grid" id="answers-grid">
+        <button class="answer" data-index="0"><span class="ans-key">أ</span><span class="ans-text"></span></button>
+        <button class="answer" data-index="1"><span class="ans-key">ب</span><span class="ans-text"></span></button>
+        <button class="answer" data-index="2"><span class="ans-key">ج</span><span class="ans-text"></span></button>
+        <button class="answer" data-index="3"><span class="ans-key">د</span><span class="ans-text"></span></button>
+      </div>
+
+      <div class="lifelines" id="lifelines">
+        <button class="lifeline" id="ll-fifty" title="حذف إجابتين">50:50</button>
+        <button class="lifeline" id="ll-friend" title="الاستعانة بصديق">📞 صديق</button>
+        <button class="lifeline" id="ll-audience" title="رأي الجمهور">👥 جمهور</button>
+        <button class="lifeline" id="ll-skip" title="تخطي السؤال">⏭ تخطي</button>
+      </div>
+    </main>
+
+    <aside class="prize-ladder" id="prize-ladder"></aside>
+  </section>
+
+  <!-- شاشة النهاية -->
+  <section id="end-screen" class="screen">
+    <div class="end-box">
+      <h2 id="end-title">انتهت اللعبة</h2>
+      <p id="end-message"></p>
+      <div class="end-score">نتيجتك: <span id="end-score">0</span></div>
+      <button id="btn-restart" class="btn-primary">العب مرة أخرى</button>
+    </div>
+  </section>
+
+  <!-- نافذة الصديق/الجمهور -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <h3 id="modal-title"></h3>
+      <div id="modal-content"></div>
+      <button id="modal-close" class="btn-primary">حسناً</button>
+    </div>
+  </div>
+
+</div>
+<script src="audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
